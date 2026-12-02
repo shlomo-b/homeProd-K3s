@@ -6,13 +6,13 @@ peerAuthentication:
 
     # PERMISSIVE allows both Istio mTLS traffic within the mesh and plaintext HTTP, >>
     # >> connections from clients outside the mesh.    
-  - name: chaos-mesh-frontend
-    namespace: chaos-mesh
-    selector:
-      app.kubernetes.io/name: chaos-mesh
-      app.kubernetes.io/component: chaos-dashboard
-    mtls:
-      mode: PERMISSIVE
+  # - name: chaos-mesh-frontend
+  #   namespace: chaos-mesh
+  #   selector:
+  #     app.kubernetes.io/name: chaos-mesh
+  #     app.kubernetes.io/component: chaos-dashboard
+  #   mtls:
+  #     mode: PERMISSIVE
 
 
 authorizationpolicies:
