@@ -114,3 +114,12 @@ board-cert:
   dnsNames: 
   -  board.spider-shlomo.com
   issuerRefName: letsencrypt-dns-issuer
+
+chaos-mesh-cert:
+  certificate_name: chaos-mesh-cert
+  namespaces: istio-ingress
+  secretName: chaos-mesh-tls
+  commonName: chaos-mesh.spider-shlomo.com
+  dnsNames: 
+  -  chaos-mesh.spider-shlomo.com
+  issuerRefName: letsencrypt-dns-issuer

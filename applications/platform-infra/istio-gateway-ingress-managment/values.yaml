@@ -46,3 +46,7 @@ servers:
   board-gateway:
     host: board.spider-shlomo.com
     tlsSecret: board-tls  
+
+  chaos-mesh-gateway:
+    host: chaos-mesh.spider-shlomo.com
+    tlsSecret: chaos-mesh-tls    

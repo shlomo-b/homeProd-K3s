@@ -4,6 +4,8 @@ peerAuthentication:
     mtls:
       mode: STRICT
 
+    # PERMISSIVE allows both Istio mTLS traffic within the mesh and plaintext HTTP, >>
+    # >> connections from clients outside the mesh.    
   - name: chaos-mesh-frontend
     namespace: chaos-mesh
     selector:
@@ -48,6 +50,7 @@ authorizationpolicies:
           - "ipam.spider-shlomo.com"
           - "uptime-kuma.spider-shlomo.com"
           - "board.spider-shlomo.com"
+          - "chaos-mesh.spider-shlomo.com"
 
   - name: mac-myops-access-wifi
     namespace: istio-ingress

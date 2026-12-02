@@ -195,9 +195,9 @@ auth:
   # -- Registered Pimcore product key. Required when install.enabled=true.
   productKey: ""
   # -- UUID registered with the product key.
-  instanceIdentifier: ""
+  instanceIdentifier: "02242a37-06b4-0159-7dfe-56f50d24a725"
   # -- Defuse encryption key matching the product registration.
-  encryptionSecret: ""
+  encryptionSecret: "def000008b187ab3ea653e14dfe4068a0ed89e2fcd2885f24c1f9f6f5f5b1d61b3d4e940626f052ef3cc91de580939e512bdb06edafda98911cc6c313abfa2d545f66dde"
   # -- Mercure publisher/subscriber JWT key. Generated and retained when empty.
   mercureJWT: ""
 

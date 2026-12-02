@@ -86,6 +86,18 @@ istio-vs-board:
             host: board-svc
             port: 8093
 
+istio-vs-chaos-mesh:
+  name: chaos-mesh-vs
+  namespace: chaos-mesh
+  host: chaos-mesh.spider-shlomo.com
+  gateway: istio-ingress/shared-gateway
+  http:
+    - route:
+        destination:
+            host: chaos-dashboard
+            port: 2333
+
+
 istio-vs-secretpass:
   name: secretpass-vs
   namespace: secretpass
