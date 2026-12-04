@@ -164,6 +164,6 @@ istio-vs-prometheus-pushgateway:
   gateway: istio-ingress/shared-gateway
   http:
     - route:
-        destination:
-            host: oauth2-proxy-pushgateway.oauth2-proxy.svc.cluster.local
-            port: 80
+        destination: 
+            host: prometheus-prometheus-pushgateway
+            port: 9091
