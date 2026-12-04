@@ -131,6 +131,17 @@ apphub-credentials:
       extract:
         key: apphub
 
+push-gw-credentials:
+  external_secret_name: push-gw-credentials
+  namespaces:
+    - monitoring
+  refreshInterval: 168h
+  secretStoreRefName: aws-secret-store
+  target: push-gw-credentials
+  dataFrom:
+    extract:
+      key: push-gw-credentials
+      
 # litmus-subscriber:
 #     external_secret_name: litmus-subscriber
 #     namespaces:
