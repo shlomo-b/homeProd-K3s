@@ -24,6 +24,10 @@ spec:
         app: {{ .Values.apphub.name }}
         version: {{ .Values.apphub.version }}
     spec:
+      {{- with .Values.apphub.serviceAccount }}
+      serviceAccountName: {{ .name }}
+      {{- end }}
+      
       {{- with .Values.apphub.podSecurityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}

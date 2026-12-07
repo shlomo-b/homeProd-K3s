@@ -12,6 +12,12 @@ board:
     configmap.reloader.stakater.com/reload: "config-board"
     secret.reloader.stakater.com/reload: "board-credentials"
 
+  serviceAccount:
+    create: true
+    name: board-service-account
+    labels: {}
+    annotations: {}
+
   podSecurityContext:
     runAsUser: 1000
     runAsGroup: 1000

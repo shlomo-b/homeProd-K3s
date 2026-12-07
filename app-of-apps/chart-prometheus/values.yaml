@@ -261,9 +261,9 @@ alertmanager:
 
 prometheus-pushgateway:
   enabled: true
-  webConfiguration:
-    existingSecret:
-      name: push-gw-credentials
+  # webConfiguration:
+  #   existingSecret:
+  #     name: push-gw-credentials
 
 kube-state-metrics:
   enabled: true

@@ -12,6 +12,12 @@ apphub:
     configmap.reloader.stakater.com/reload: "config-apphub"
     secret.reloader.stakater.com/reload: "apphub"
 
+  serviceAccount:
+    create: true
+    name: apphub-service-account
+    labels: {}
+    annotations: {}
+    
   podSecurityContext:
     runAsUser: 1000
     runAsGroup: 1000
