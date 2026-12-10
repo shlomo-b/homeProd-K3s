@@ -1,0 +1,14 @@
+{{- if .Values.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: chaos-mesh-kill-pods
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: chaos-mesh-kill-pods
+subjects:
+  - kind: ServiceAccount
+    name: chaos-mesh-app-pod-kill
+    namespace: {{ .Values.namespace }}
+{{- end }}

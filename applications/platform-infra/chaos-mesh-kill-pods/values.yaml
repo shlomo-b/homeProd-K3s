@@ -1,0 +1,16 @@
+rbac:
+  create: true
+namespace: chaos-mesh
+serviceAccount:
+  create: true
+  name: chaos-mesh-app-pod-kill
+  labels: {}
+  annotations: {}
+chaosMeshKillPods:
+  enabled: true
+  schedule: "0 9 * * 5"
+  image:
+    repository: alpine/k8s
+    tag: 1.33.13
+  containerName:
+    name: kill  
