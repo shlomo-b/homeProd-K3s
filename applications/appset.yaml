@@ -216,7 +216,9 @@ spec:
             - values.yaml
       destination:
         server: https://kubernetes.default.svc
-        namespace: '{{ index .path.segments 2 }}'
+      #  namespace: '{{ index .path.segments 2 }}'
+        # to create own NS instead of using the one from the path, use the following line instead of the above line:
+        namespace: '{{ dig "annotations" "argocd-namespace" (index .path.segments 2) . }}'
       syncPolicy:
         syncOptions:
           - CreateNamespace=true

@@ -4,3 +4,5 @@ description: A Helm chart for chaos-mesh-kill-pods
 type: application
 version: 1.33.13
 appVersion: v1.33.13
+annotations:
+  argocd-namespace: chaos-mesh
