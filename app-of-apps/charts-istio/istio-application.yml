@@ -14,13 +14,13 @@ spec:
     - repoURL: https://github.com/shlomo-b/homeProd-K3s.git
       targetRevision: HEAD
       ref: values
-    - repoURL: https://istio-release.storage.googleapis.com/charts
+    - repoURL: https://blob.istio.io/istio-release/charts
       chart: base
       targetRevision: 1.30.5
       helm:
         valueFiles:
           - $values/app-of-apps/charts-istio/values-istio-base.yaml
-    - repoURL: https://istio-release.storage.googleapis.com/charts
+    - repoURL: https://blob.istio.io/istio-release/charts
       chart: istiod
       targetRevision: 1.30.5
       helm:
