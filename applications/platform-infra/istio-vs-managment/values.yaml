@@ -9,17 +9,6 @@ istio-vs-blackjack:
           host: blackjack
           port: 80
 
-istio-vs-apphub:
-  name: apphub-ui-vs
-  namespace: apphub
-  host: apphub.spider-shlomo.com
-  gateway: istio-ingress/shared-gateway
-  http:
-    - route:
-        destination:
-            host: apphub-ui-svc
-            port: 80
-
 istio-vs-grafana:
   name: grafana-vs
   namespace: monitoring
@@ -96,6 +85,29 @@ istio-vs-chaos-mesh:
         destination:
             host: chaos-dashboard
             port: 2333
+
+istio-vs-apphub:
+  name: apphub-ui-vs
+  namespace: apphub
+  host: apphub.spider-shlomo.com
+  gateway: istio-ingress/shared-gateway
+  http:
+    - match:
+        urls:
+          - prefix: /api/
+          - prefix: /remote/saml/
+      route:
+        destination:
+          host: apphub-auth-svc
+          port: 80
+
+    - match:
+        urls:
+          - prefix: /
+      route:
+        destination:
+          host: apphub-ui-svc
+          port: 80
 
 
 istio-vs-secretpass:

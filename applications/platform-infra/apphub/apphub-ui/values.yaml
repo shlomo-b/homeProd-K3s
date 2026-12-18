@@ -127,8 +127,7 @@ apphub_ui:
       USE_MONGODB: true
       MONGO_DB: apphub
       BACKUP_URL: http://apphub-backup-svc:80
-      ENABLE_SAML: true
-
+  
     # true = cookie only on HTTPS. Set false only for plain HTTP.
     #  SESSION_HTTPS_ONLY: true
 
