@@ -10,14 +10,14 @@ istio-vs-blackjack:
           port: 80
 
 istio-vs-apphub:
-  name: apphub-vs
+  name: apphub-ui-vs
   namespace: apphub
   host: apphub.spider-shlomo.com
   gateway: istio-ingress/shared-gateway
   http:
     - route:
         destination:
-            host: apphub-svc
+            host: apphub-ui-svc
             port: 80
 
 istio-vs-grafana:
