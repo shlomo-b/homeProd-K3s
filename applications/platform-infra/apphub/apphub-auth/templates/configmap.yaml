@@ -1,0 +1,11 @@
+{{- if and .Values.apphub_auth.cm .Values.apphub_auth.cm.enabled .Values.apphub_auth.cm.data }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-{{ .Values.apphub_auth.name }}
+  namespace: {{ .Values.namespace }}
+data:
+{{ range $k, $v := .Values.apphub_auth.cm.data }}
+  {{ $k }}: {{ $v | quote }}
+{{ end }}
+{{ end }}

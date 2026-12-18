@@ -1,0 +1,19 @@
+{{- if .Values.apphub_backup.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name:   {{ include "yourchart.fullname" (dict "name" .Values.apphub_backup.name) }}-svc
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.apphub_backup.name }}
+spec:
+  selector:
+    app:  {{ .Values.apphub_backup.name }}
+  ports:
+    - name: {{ .Values.apphub_backup.service.serviceName }}
+      port: {{ .Values.apphub_backup.service.port }}
+      targetPort: {{ .Values.apphub_backup.service.port }}
+      protocol: TCP
+  type: {{ .Values.apphub_backup.service.serviceType }}
+  
+{{- end }}

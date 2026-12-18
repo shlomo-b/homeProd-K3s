@@ -1,0 +1,131 @@
+appName: apphub-backup
+namespace: apphub
+
+
+apphub_backup:
+  enabled: true
+  revisionHistoryLimit: 0
+#  replicas: 2
+  name: apphub-backup
+  version: v1.1.0
+  annotations:
+    # configmap.reloader.stakater.com/reload: "config-apphub-backup"
+    secret.reloader.stakater.com/reload: "apphub"
+
+  serviceAccount:
+    create: true
+    name: apphub-backup-service-account
+    labels: {}
+    annotations: {}
+    
+  podSecurityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true  
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+
+  service:
+    enabled: true
+    serviceName: http
+    serviceType: ClusterIP
+    port: 80
+  image:
+    name: shlomobarzili/apphub-backup
+    pullPolicy: IfNotPresent
+    tag: v1.1.0
+  containerPort: 80
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 50
+    targetMemoryUtilizationPercentage: 70
+    behavior:
+      scaleUp:
+        stabilizationWindowSeconds: 60
+        policies:
+          - type: Percent
+            value: 50
+            periodSeconds: 15
+      scaleDown:
+        stabilizationWindowSeconds: 60
+        policies:
+          - type: Percent
+            value: 50
+            periodSeconds: 15
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                  - master
+                  - master3
+                  - node4
+    # prefer different nodes, but allow extra replicas on master / master3
+    podAntiAffinity:
+    # keep board replicas on different nodes with
+    # preference for master / master3
+      preferredDuringSchedulingIgnoredDuringExecution:
+      # weight 100 means strong preference
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                    - apphub-backup
+            topologyKey: kubernetes.io/hostname 
+             
+  env:
+    # # default is INFO
+    # - name: LOG_LEVEL
+    #   value: "INFO"
+    - name: TZ
+      value: "Asia/Jerusalem" 
+
+    - name: BACKUP_SERVICE_TOKEN
+      secretName:  apphub
+      key: BACKUP_SERVICE_TOKEN  
+      
+  provider:
+    aws:
+      enabled: true
+      secretName: apphub
+      credentials:
+        aws_access_key_id: AWS_ACCESS_KEY_ID
+        aws_secret_access_key: AWS_SECRET_ACCESS_KEY
+        bucket_name: BUCKET_NAME
+  #   azure:
+  #     enabled: false
+  #     secretName: cronjob-credentials-azure
+  #     credentials:
+  #       azure_tenant_id: AZURE_TENANT_ID
+  #       azure_client_id: AZURE_CLIENT_ID
+  #       azure_client_secret: AZURE_CLIENT_SECRET
+  #       azure_storage_account: AZURE_STORAGE_ACCOUNT
+  #       azure_storage_container: AZURE_STORAGE_CONTAINER
+  #   gcp:
+  #     enabled: false 
+  #     secretName: cronjob-credentials-gcp
+  #     credentials:
+  #       gcp_application_credentials: GCP_APPLICATION_CREDENTIALS
+  #       gcp_bucket_name: GCP_BUCKET_NAME    
+
+  cm:
+    enabled: false
+  resources:    
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 200m
+      memory: 512Mi

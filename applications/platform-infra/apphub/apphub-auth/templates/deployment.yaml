@@ -1,0 +1,150 @@
+{{- if .Values.apphub_auth.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "yourchart.fullname" (dict "name" .Values.apphub_auth.name) }}
+  namespace: {{ .Values.namespace }}
+  {{- with .Values.apphub_auth.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  labels:
+    app: {{ .Values.apphub_auth.name }}
+spec:
+  revisionHistoryLimit: {{ .Values.apphub_auth.revisionHistoryLimit }}
+  {{- if not .Values.apphub_auth.autoscaling.enabled }}
+  replicas: {{ .Values.apphub_auth.replicas }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Values.apphub_auth.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.apphub_auth.name }}
+        version: {{ .Values.apphub_auth.version }}
+    spec:
+      {{- with .Values.apphub_auth.serviceAccount }}
+      serviceAccountName: {{ .name }}
+      {{- end }}
+      
+      {{- with .Values.apphub_auth.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      {{- with .Values.apphub_auth.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      containers:
+        - name: {{ .Values.apphub_auth.name }}
+          image: "{{ .Values.apphub_auth.image.name }}:{{ .Values.apphub_auth.image.tag }}"
+          imagePullPolicy: {{ .Values.apphub_auth.image.pullPolicy }}
+
+          env:
+{{- range $env := (.Values.apphub_auth.env | default list) }}
+            - name: {{ $env.name }}
+{{- if $env.value }}
+              value: {{ $env.value | quote }}
+{{- else }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $env.secretName }}
+                  key: {{ $env.key }}
+{{- end }}
+{{- end }}
+
+
+{{/*
+# {{- if .Values.apphub_auth.provider.aws.enabled }}
+#             # AWS storage and secret keys
+#             - name: AWS_ACCESS_KEY_ID
+#               valueFrom:
+#                 secretKeyRef:
+#                   name: {{ .Values.apphub_auth.provider.aws.secretName }}
+#                   key: {{ .Values.apphub_auth.provider.aws.credentials.aws_access_key_id }}
+#             - name: AWS_SECRET_ACCESS_KEY
+#               valueFrom:
+#                 secretKeyRef:
+#                   name: {{ .Values.apphub_auth.provider.aws.secretName }}
+#                   key: {{ .Values.apphub_auth.provider.aws.credentials.aws_secret_access_key }}
+#             - name: BUCKET_NAME
+#               valueFrom:
+#                 secretKeyRef:
+#                   name: {{ .Values.apphub_auth.provider.aws.secretName }}
+#                   key: {{ .Values.apphub_auth.provider.aws.credentials.bucket_name }}
+# {{- end }}
+
+# {{- if .Values.apphub_auth.provider.azure.enabled }}
+#                 # Azure storage
+#                 - name: AZURE_TENANT_ID
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.azure.secretName }}
+#                       key: {{.Values.apphub_auth.provider.azure.credentials.azure_tenant_id }}
+#                 - name: AZURE_CLIENT_ID
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.azure.secretName }}
+#                       key: {{.Values.apphub_auth.provider.azure.credentials.azure_client_id }}
+#                 - name: AZURE_CLIENT_SECRET
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.azure.secretName }}
+#                       key: {{.Values.apphub_auth.provider.azure.credentials.azure_client_secret }}
+#                 - name: AZURE_STORAGE_ACCOUNT
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.azure.secretName }}
+#                       key: {{.Values.apphub_auth.provider.azure.credentials.azure_storage_account }}
+#                 - name: AZURE_STORAGE_CONTAINER
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.azure.secretName }}
+#                       key: {{.Values.apphub_auth.provider.azure.credentials.azure_storage_container }}
+# {{- end }}
+
+# {{- if.Values.apphub_auth.provider.gcp.enabled }}
+#                 # GCP storage
+#                 - name: GCP_APPLICATION_CREDENTIALS
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name:  {{.Values.apphub_auth.provider.gcp.secretName }}
+#                       key:  {{.Values.apphub_auth.provider.gcp.credentials.gcp_application_credentials }}
+#                 - name: GCP_BUCKET_NAME
+#                   valueFrom:
+#                     secretKeyRef:
+#                       name: {{.Values.apphub_auth.provider.gcp.secretName }}
+#                       key: {{.Values.apphub_auth.provider.gcp.credentials.gcp_bucket_name }}
+# {{- end }}
+*/}}
+
+{{- $hasExtraSecret := and .Values.secret .Values.secret.enabled }}
+{{- $hasCm := and .Values.apphub_auth.cm .Values.apphub_auth.cm.enabled .Values.apphub_auth.cm.data }}
+{{- if or $hasCm $hasExtraSecret }}
+          envFrom:
+{{- if $hasCm }}
+            - configMapRef:
+                name: config-{{ .Values.apphub_auth.name }}
+{{- end }}
+{{- if $hasExtraSecret }}
+                - secretRef:
+                    name: {{ .Values.secret.name | default (printf "secretpass-config-%s" .Values.apphub_auth.name) }}
+{{- end }}
+{{- end }}
+
+          ports:
+            - containerPort: {{ .Values.apphub_auth.containerPort }}
+
+          {{- with .Values.apphub_auth.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
+          {{- with .Values.apphub_auth.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end }}

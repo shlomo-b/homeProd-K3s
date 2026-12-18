@@ -1,0 +1,139 @@
+appName: apphub-ui
+namespace: apphub
+
+
+apphub_ui:
+  enabled: true
+  revisionHistoryLimit: 0
+#  replicas: 2
+  name: apphub-ui
+  version: v4.3.2
+  annotations:
+    configmap.reloader.stakater.com/reload: "config-apphub-ui"
+    secret.reloader.stakater.com/reload: "apphub"
+
+  serviceAccount:
+    create: true
+    name: apphub-ui-service-account
+    labels: {}
+    annotations: {}
+    
+  podSecurityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true  
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+
+  service:
+    enabled: true
+    serviceName: http
+    serviceType: ClusterIP
+    port: 80
+  image:
+    name: shlomobarzili/apphub-ui
+    pullPolicy: IfNotPresent
+    tag: v4.3.2
+  containerPort: 80
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 50
+    targetMemoryUtilizationPercentage: 70
+    behavior:
+      scaleUp:
+        stabilizationWindowSeconds: 60
+        policies:
+          - type: Percent
+            value: 50
+            periodSeconds: 15
+      scaleDown:
+        stabilizationWindowSeconds: 60
+        policies:
+          - type: Percent
+            value: 50
+            periodSeconds: 15
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                  - master
+                  - master3
+                  - node4
+    # prefer different nodes, but allow extra replicas on master / master3
+    podAntiAffinity:
+    # keep board replicas on different nodes with
+    # preference for master / master3
+      preferredDuringSchedulingIgnoredDuringExecution:
+      # weight 100 means strong preference
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                    - apphub-ui
+            topologyKey: kubernetes.io/hostname 
+             
+  env:
+    # # default is INFO
+    # - name: LOG_LEVEL
+    #   value: "INFO"
+    - name: TZ
+      value: "Asia/Jerusalem" 
+
+
+    - name: APPHUB_USER
+      secretName:  apphub
+      key: APPHUB_USER
+
+    - name: APPHUB_PASSWORD
+      secretName:  apphub
+      key: APPHUB_PASSWORD
+
+    - name: MONGO_HOST
+      secretName:  apphub
+      key: MONGO_HOST
+
+    - name: MONGO_INITDB_ROOT_USERNAME
+      secretName:  apphub
+      key: MONGO_INITDB_ROOT_USERNAME
+
+    - name: MONGO_INITDB_ROOT_PASSWORD
+      secretName:  apphub
+      key: MONGO_INITDB_ROOT_PASSWORD
+
+    - name: BACKUP_SERVICE_TOKEN
+      secretName:  apphub
+      key: BACKUP_SERVICE_TOKEN  
+
+    - name: SESSION_SECRET
+      secretName:  apphub
+      key: SESSION_SECRET  
+  
+  cm:
+    enabled: true
+    data:
+      USE_MONGODB: true
+      MONGO_DB: apphub
+      BACKUP_URL: http://apphub-backup-svc:80
+    # true = cookie only on HTTPS. Set false only for plain HTTP.
+    #  SESSION_HTTPS_ONLY: true
+
+  resources:    
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 200m
+      memory: 512Mi

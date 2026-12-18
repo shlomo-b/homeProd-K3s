@@ -1,20 +1,20 @@
-appName: apphub
+appName: apphub-auth
 namespace: apphub
 
 
-apphub:
+apphub_auth:
   enabled: true
   revisionHistoryLimit: 0
 #  replicas: 2
-  name: apphub
-  version: v4.0.1
+  name: apphub-auth
+  version: v2.1.0
   annotations:
-    configmap.reloader.stakater.com/reload: "config-apphub"
+    configmap.reloader.stakater.com/reload: "config-apphub-auth"
     secret.reloader.stakater.com/reload: "apphub"
 
   serviceAccount:
     create: true
-    name: apphub-service-account
+    name: apphub-auth-service-account
     labels: {}
     annotations: {}
     
@@ -35,9 +35,9 @@ apphub:
     serviceType: ClusterIP
     port: 80
   image:
-    name: shlomobarzili/apphub
+    name: shlomobarzili/apphub-auth
     pullPolicy: IfNotPresent
-    tag: v4.1.1
+    tag: v2.1.0
   containerPort: 80
   autoscaling:
     enabled: true
@@ -68,6 +68,7 @@ apphub:
                 values:
                   - master
                   - master3
+                  - node4
     # prefer different nodes, but allow extra replicas on master / master3
     podAntiAffinity:
     # keep board replicas on different nodes with
@@ -81,7 +82,7 @@ apphub:
                 - key: app
                   operator: In
                   values:
-                    - apphub
+                    - apphub-auth
             topologyKey: kubernetes.io/hostname 
              
   env:
@@ -124,30 +125,9 @@ apphub:
       secretName:  apphub
       key: SAML_CERTIFICATE  
 
-      
-  provider:
-    aws:
-      enabled: true
-      secretName: apphub
-      credentials:
-        aws_access_key_id: AWS_ACCESS_KEY_ID
-        aws_secret_access_key: AWS_SECRET_ACCESS_KEY
-        bucket_name: BUCKET_NAME
-  #   azure:
-  #     enabled: false
-  #     secretName: cronjob-credentials-azure
-  #     credentials:
-  #       azure_tenant_id: AZURE_TENANT_ID
-  #       azure_client_id: AZURE_CLIENT_ID
-  #       azure_client_secret: AZURE_CLIENT_SECRET
-  #       azure_storage_account: AZURE_STORAGE_ACCOUNT
-  #       azure_storage_container: AZURE_STORAGE_CONTAINER
-  #   gcp:
-  #     enabled: false 
-  #     secretName: cronjob-credentials-gcp
-  #     credentials:
-  #       gcp_application_credentials: GCP_APPLICATION_CREDENTIALS
-  #       gcp_bucket_name: GCP_BUCKET_NAME    
+    - name: SESSION_SECRET
+      secretName:  apphub
+      key: SESSION_SECRET    
 
   cm:
     enabled: true
@@ -166,7 +146,8 @@ apphub:
       FRONTEND_URL_SAML: https://apphub.spider-shlomo.com
       AZURE_APP_ROLE_ADMIN: AppHubAdmin
       AZURE_APP_ROLE_VIEWER: AppHubViewer
-    #  aws: true
+    # true = cookie only on HTTPS. Set false only for plain HTTP.
+    # SESSION_HTTPS_ONLY: true
 
   resources:    
     requests:

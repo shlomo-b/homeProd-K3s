@@ -1,0 +1,38 @@
+{{- if .Values.apphub_ui.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "yourchart.fullname" (dict "name" .Values.apphub_ui.name) }}-hpa
+  namespace:  {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.apphub_ui.name }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "yourchart.fullname" (dict "name" .Values.apphub_ui.name) }}
+  minReplicas: {{ .Values.apphub_ui.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.apphub_ui.autoscaling.maxReplicas }}
+  metrics:
+{{- if .Values.apphub_ui.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.apphub_ui.autoscaling.targetCPUUtilizationPercentage }}
+{{- end }}
+{{- if .Values.apphub_ui.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.apphub_ui.autoscaling.targetMemoryUtilizationPercentage }}
+{{- end }}
+{{- with .Values.apphub_ui.autoscaling.behavior }}
+  behavior:
+{{ toYaml . | indent 4 }}
+{{- end }}
+{{- end }}
+

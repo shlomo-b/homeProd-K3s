@@ -1,0 +1,19 @@
+{{- if .Values.apphub_ui.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name:   {{ include "yourchart.fullname" (dict "name" .Values.apphub_ui.name) }}-svc
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.apphub_ui.name }}
+spec:
+  selector:
+    app:  {{ .Values.apphub_ui.name }}
+  ports:
+    - name: {{ .Values.apphub_ui.service.serviceName }}
+      port: {{ .Values.apphub_ui.service.port }}
+      targetPort: {{ .Values.apphub_ui.service.port }}
+      protocol: TCP
+  type: {{ .Values.apphub_ui.service.serviceType }}
+  
+{{- end }}
