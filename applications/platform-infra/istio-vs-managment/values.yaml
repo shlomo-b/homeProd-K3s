@@ -94,8 +94,9 @@ istio-vs-apphub:
   http:
     - match:
         urls:
-          - prefix: /api/
-          - prefix: /remote/saml/
+          - prefix: /api/login
+          - prefix: /remote/saml
+          - prefix: /api/logout
       route:
         destination:
           host: apphub-auth-svc
