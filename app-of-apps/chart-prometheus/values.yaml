@@ -107,6 +107,12 @@ serverFiles:
           - targets:
               - "prometheus-kube-state-metrics.monitoring.svc.cluster.local:8080"
 
+      - job_name: argocd
+        metrics_path: /metrics
+        static_configs:
+          - targets:
+              - "prod-argocd-application-controller-metrics.argocd.svc.cluster.local:8082"
+
       - job_name: hubble-metrics
         metrics_path: /metrics
         kubernetes_sd_configs:
