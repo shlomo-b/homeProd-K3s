@@ -80,3 +80,7 @@ dex:
     - name: sso-cert
       mountPath: /etc/dex/certs
       readOnly: true
+
+controller:
+  metrics:
+    enabled: true
