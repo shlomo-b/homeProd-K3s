@@ -81,6 +81,7 @@ dex:
       mountPath: /etc/dex/certs
       readOnly: true
 
+# for monitoring the argocd server and dex server
 controller:
   metrics:
     enabled: true
