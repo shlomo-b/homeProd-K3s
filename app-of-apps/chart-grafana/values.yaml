@@ -43,12 +43,17 @@ datasources:
 
       - name: mongodb-atlas
         type: yesoreyeram-infinity-datasource
+        url: "https://cloud.mongodb.com/api/atlas/v2/groups/$__file{/etc/grafana/secrets/mongodb/project_id}"
         jsonData:
-          auth_method: bearerToken
+          auth_method: oauth2
+          oauth2:
+            oauth2_type: client_credentials
+            client_id: $__file{/etc/grafana/secrets/mongodb/client_id}
+            token_url: https://cloud.mongodb.com/api/oauth/token
           allowedHosts:
             - https://cloud.mongodb.com
         secureJsonData:
-          bearerToken: $__file{/etc/grafana/secrets/mongodb/client_secret}  
+          oauth2ClientSecret: $__file{/etc/grafana/secrets/mongodb/client_secret}
 
 service:
   enabled: true
