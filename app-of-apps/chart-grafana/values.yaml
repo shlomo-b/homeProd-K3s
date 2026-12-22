@@ -52,10 +52,10 @@ datasources:
             token_url: https://cloud.mongodb.com/api/oauth/token
           allowedHosts:
             - https://cloud.mongodb.com
-          httpHeaderName1: Accept
+          httpHeaderName1: Accept # which api version to use for Atlas API calls
         secureJsonData:
           oauth2ClientSecret: $__file{/etc/grafana/secrets/mongodb/client_secret}
-          httpHeaderValue1: application/vnd.atlas.2024-10-23+json
+          httpHeaderValue1: application/vnd.atlas.2024-10-23+json # which response format to use for Atlas API calls
 service:
   enabled: true
   type: ClusterIP
