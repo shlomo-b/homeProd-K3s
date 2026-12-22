@@ -6,3 +6,4 @@ version: 1.33.13
 appVersion: v1.33.13
 annotations:
   argocd-namespace: chaos-mesh
+
