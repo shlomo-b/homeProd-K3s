@@ -197,3 +197,14 @@ board-app:
     dataFrom:
       extract:
           key: board-credentials 
+
+grafana-mongodb-atlas-credentials:
+    external_secret_name: grafana-mongodb-atlas-credentials
+    namespaces:
+      - monitoring
+    refreshInterval: 0s
+    secretStoreRefName: aws-secret-store
+    target: grafana-mongodb-atlas-credentials
+    dataFrom:
+      extract:
+          key: grafana-mongodb-atlas-credentials
