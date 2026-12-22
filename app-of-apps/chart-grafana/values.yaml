@@ -48,7 +48,7 @@ datasources:
           allowedHosts:
             - https://cloud.mongodb.com
         secureJsonData:
-          bearerToken: $__file{/etc/grafana/secrets/mongodb/grafana-mongodb-atlas-credentials}    
+          bearerToken: $__file{/etc/grafana/secrets/mongodb/client_secret}  
 
 service:
   enabled: true
