@@ -104,21 +104,21 @@ apphub_backup:
         aws_access_key_id: AWS_ACCESS_KEY_ID
         aws_secret_access_key: AWS_SECRET_ACCESS_KEY
         bucket_name: BUCKET_NAME
-  #   azure:
-  #     enabled: false
-  #     secretName: cronjob-credentials-azure
-  #     credentials:
-  #       azure_tenant_id: AZURE_TENANT_ID
-  #       azure_client_id: AZURE_CLIENT_ID
-  #       azure_client_secret: AZURE_CLIENT_SECRET
-  #       azure_storage_account: AZURE_STORAGE_ACCOUNT
-  #       azure_storage_container: AZURE_STORAGE_CONTAINER
-  #   gcp:
-  #     enabled: false 
-  #     secretName: cronjob-credentials-gcp
-  #     credentials:
-  #       gcp_application_credentials: GCP_APPLICATION_CREDENTIALS
-  #       gcp_bucket_name: GCP_BUCKET_NAME    
+    azure:
+      enabled: false
+      secretName: cronjob-credentials-azure
+      credentials:
+        azure_tenant_id: AZURE_TENANT_ID
+        azure_client_id: AZURE_CLIENT_ID
+        azure_client_secret: AZURE_CLIENT_SECRET
+        azure_storage_account: AZURE_STORAGE_ACCOUNT
+        azure_storage_container: AZURE_STORAGE_CONTAINER
+    gcp:
+      enabled: false 
+      secretName: cronjob-credentials-gcp
+      credentials:
+        gcp_application_credentials: GCP_APPLICATION_CREDENTIALS
+        gcp_bucket_name: GCP_BUCKET_NAME    
 
   cm:
     enabled: false
