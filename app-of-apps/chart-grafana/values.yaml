@@ -52,9 +52,10 @@ datasources:
             token_url: https://cloud.mongodb.com/api/oauth/token
           allowedHosts:
             - https://cloud.mongodb.com
+          httpHeaderName1: Accept
         secureJsonData:
           oauth2ClientSecret: $__file{/etc/grafana/secrets/mongodb/client_secret}
-
+          httpHeaderValue1: application/vnd.atlas.2024-10-23+json
 service:
   enabled: true
   type: ClusterIP
