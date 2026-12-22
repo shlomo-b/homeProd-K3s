@@ -36,3 +36,4 @@ podst.txt
 create-argocd-user-local.md
 rbac/
 mongodb-for-litmus.yaml
+rbac-ai-agnet

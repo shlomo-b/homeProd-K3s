@@ -52,6 +52,19 @@ authorizationpolicies:
           - "board.spider-shlomo.com"
           - "chaos-mesh.spider-shlomo.com"
 
+  - name: access-from-ai-agent
+    namespace: istio-ingress
+    selector:
+      istio: ingress-gateway
+    action: ALLOW
+    rules:
+      sourceRules:
+        - "10.90.50.250/32"
+      to:
+        hosts:
+          - "board.spider-shlomo.com"
+      
+
   - name: mac-myops-access-wifi
     namespace: istio-ingress
     selector:
