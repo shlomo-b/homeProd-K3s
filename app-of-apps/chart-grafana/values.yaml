@@ -41,14 +41,14 @@ datasources:
         secureJsonData:
           bearerToken: $__file{/etc/grafana/secrets/github/grafana-github-token}
 
-      # - name: mongodb-atlas
-      #   type: yesoreyeram-infinity-datasource
-      #   jsonData:
-      #     auth_method: bearerToken
-      #     allowedHosts:
-      #       - https://cloud.mongodb.com
-      #   secureJsonData:
-      #     bearerToken: $__file{/etc/grafana/secrets/mongodb/grafana-mongodb-atlas-credentials}    
+      - name: mongodb-atlas
+        type: yesoreyeram-infinity-datasource
+        jsonData:
+          auth_method: bearerToken
+          allowedHosts:
+            - https://cloud.mongodb.com
+        secureJsonData:
+          bearerToken: $__file{/etc/grafana/secrets/mongodb/grafana-mongodb-atlas-credentials}    
 
 service:
   enabled: true
