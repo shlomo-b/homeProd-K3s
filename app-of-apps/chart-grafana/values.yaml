@@ -69,7 +69,7 @@ extraSecretMounts:
     secretName: grafana-github-token
     readOnly: true  
   - name: grafana-mongodb-atlas-credentials
-    mountPath: /etc/grafana/secrets/mongodb
+    mountPath: /etc/grafana/secrets/test
     secretName: grafana-mongodb-atlas-credentials
     readOnly: true    
 
