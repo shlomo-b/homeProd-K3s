@@ -14,7 +14,7 @@ spec:
       ref: values
     - repoURL: https://charts.jetstack.io
       chart: cert-manager
-      targetRevision: 1.17.2
+      targetRevision: 1.21.4
       helm:
         valueFiles:
           - $values/app-of-apps/chart-cert-manager/values.yaml
