@@ -14,7 +14,7 @@ spec:
       ref: values
     - repoURL: https://helm.cilium.io/
       chart: cilium
-      targetRevision: 1.19.12
+      targetRevision: 1.20.6
       helm:
         valueFiles:
           - $values/app-of-apps/chart-cilium/values.yaml
