@@ -2,7 +2,7 @@ secretspass-credentials:
     external_secret_name: secretspass-credentials
     namespaces:
       - secretpass
-    refreshInterval: 30m
+    refreshInterval: 168h
     secretStoreRefName: aws-secret-store
     target: secretspass-credentials
     dataFrom:
@@ -46,7 +46,7 @@ cert-manager-secrets:
     external_secret_name: cert-manager-secrets
     namespaces:
       - cert-manager
-    refreshInterval: 1m
+    refreshInterval: 168h
     secretStoreRefName: aws-secret-store
     target: aws-secret
     dataFrom:
@@ -168,7 +168,7 @@ grafana-token-github-action-ci:
     external_secret_name: grafana-token-github-action-ci
     namespaces:
       - monitoring
-    refreshInterval: 0s
+    refreshInterval: 168h
     secretStoreRefName: aws-secret-store
     target: grafana-github-token
     dataFrom:
@@ -191,7 +191,7 @@ board-app:
     external_secret_name: board-app
     namespaces:
       - board
-    refreshInterval: 0s
+    refreshInterval: 168h
     secretStoreRefName: aws-secret-store
     target: board-credentials
     dataFrom:
@@ -202,7 +202,7 @@ grafana-mongodb-atlas-credentials:
     external_secret_name: grafana-mongodb-atlas-credentials
     namespaces:
       - monitoring
-    refreshInterval: 0s
+    refreshInterval: 168h
     secretStoreRefName: aws-secret-store
     target: grafana-mongodb-atlas-credentials
     dataFrom:
