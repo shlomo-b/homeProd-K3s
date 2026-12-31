@@ -115,7 +115,7 @@ board_auth:
       key: SAML_CERTIFICATE  
 
     - name: SESSION_SECRET
-      secretName:  apphub
+      secretName:  board-credentials
       key: SESSION_SECRET     
 
   cm:

@@ -103,7 +103,7 @@ board_ui:
       key: MONGO_INITDB_ROOT_PASSWORD
 
     - name: SESSION_SECRET
-      secretName:  apphub
+      secretName:  board-credentials
       key: SESSION_SECRET      
 
   cm:
