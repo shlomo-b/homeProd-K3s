@@ -64,17 +64,6 @@ istio-vs-argocd:
             host: prod-argocd-server
             port: 80
 
-istio-vs-board:
-  name: board-vs
-  namespace: board
-  host: board.spider-shlomo.com
-  gateway: istio-ingress/shared-gateway
-  http:
-    - route:
-        destination:
-            host: board-svc
-            port: 8093
-
 istio-vs-chaos-mesh:
   name: chaos-mesh-vs
   namespace: chaos-mesh
@@ -85,6 +74,30 @@ istio-vs-chaos-mesh:
         destination:
             host: chaos-dashboard
             port: 2333
+
+istio-vs-board:
+  name: board-vs
+  namespace: board
+  host: board.spider-shlomo.com
+  gateway: istio-ingress/shared-gateway
+  http:
+    - match:
+        urls:
+          - prefix: /api/login
+          - prefix: /remote/saml
+          - prefix: /api/logout
+      route:
+        destination:
+          host: board-auth-svc
+          port: 80
+
+    - match:
+        urls:
+          - prefix: /
+      route:
+        destination:
+          host: board-ui-svc
+          port: 80
 
 istio-vs-apphub:
   name: apphub-ui-vs
