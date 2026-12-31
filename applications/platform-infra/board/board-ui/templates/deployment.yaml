@@ -1,0 +1,85 @@
+{{- if .Values.board_ui.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "yourchart.fullname" (dict "name" .Values.board_ui.name) }}
+  namespace: {{ .Values.namespace }}
+  {{- with .Values.board_ui.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  labels:
+    app: {{ .Values.board_ui.name }}
+spec:
+  revisionHistoryLimit: {{ .Values.board_ui.revisionHistoryLimit }}
+  {{- if not .Values.board_ui.autoscaling.enabled }}
+  replicas: {{ .Values.board_ui.replicas }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Values.board_ui.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.board_ui.name }}
+        version: {{ .Values.board_ui.version }}
+    spec:
+      {{- with .Values.board_ui.serviceAccount }}
+      serviceAccountName: {{ .name }}
+      {{- end }}
+      
+      {{- with .Values.board_ui.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      {{- with .Values.board_ui.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+
+      containers:
+        - name: {{ .Values.board_ui.name }}
+          image: "{{ .Values.board_ui.image.name }}:{{ .Values.board_ui.image.tag }}"
+          imagePullPolicy: {{ .Values.board_ui.image.pullPolicy }}
+
+          env:
+{{- range $env := (.Values.board_ui.env | default list) }}
+            - name: {{ $env.name }}
+{{- if $env.value }}
+              value: {{ $env.value | quote }}
+{{- else }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $env.secretName }}
+                  key: {{ $env.key }}
+{{- end }}
+{{- end }}
+
+{{- $hasExtraSecret := and .Values.secret .Values.secret.enabled }}
+{{- $hasCm := and .Values.board_ui.cm .Values.board_ui.cm.enabled .Values.board_ui.cm.data }}
+{{- if or $hasCm $hasExtraSecret }}
+          envFrom:
+{{- if $hasCm }}
+            - configMapRef:
+                name: config-{{ .Values.board_ui.name }}
+{{- end }}
+{{- if $hasExtraSecret }}
+                - secretRef:
+                    name: {{ .Values.secret.name | default (printf "secretpass-config-%s" .Values.board_ui.name) }}
+{{- end }}
+{{- end }}
+
+          ports:
+            - containerPort: {{ .Values.board_ui.containerPort }}
+
+          {{- with .Values.board_ui.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
+          {{- with .Values.board_ui.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end }}

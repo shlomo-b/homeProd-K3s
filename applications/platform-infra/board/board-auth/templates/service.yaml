@@ -1,0 +1,19 @@
+{{- if .Values.board_auth.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name:   {{ include "yourchart.fullname" (dict "name" .Values.board_auth.name) }}-svc
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.board_auth.name }}
+spec:
+  selector:
+    app:  {{ .Values.board_auth.name }}
+  ports:
+    - name: {{ .Values.board_auth.service.serviceName }}
+      port: {{ .Values.board_auth.service.port }}
+      targetPort: {{ .Values.board_auth.service.port }}
+      protocol: TCP
+  type: {{ .Values.board_auth.service.serviceType }}
+  
+{{- end }}

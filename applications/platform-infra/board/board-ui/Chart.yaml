@@ -1,0 +1,6 @@
+apiVersion: v2
+name: board-ui
+description: A Helm chart for board-ui
+type: application
+version: 2.1.1
+appVersion: v2.1.1

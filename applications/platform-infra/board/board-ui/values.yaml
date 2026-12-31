@@ -1,20 +1,20 @@
-appName: board
+appName: board-ui
 namespace: board
 
 
-board:
+board_ui:
   enabled: true
   revisionHistoryLimit: 0
 #  replicas: 2
-  name: board
-  version: v2.0.0
+  name: board-ui
+  version: v2.1.1
   annotations:
-    configmap.reloader.stakater.com/reload: "config-board"
+    configmap.reloader.stakater.com/reload: "config-board-ui"
     secret.reloader.stakater.com/reload: "board-credentials"
 
   serviceAccount:
     create: true
-    name: board-service-account
+    name: board-ui-service-account
     labels: {}
     annotations: {}
 
@@ -33,12 +33,12 @@ board:
     enabled: true
     serviceName: http
     serviceType: ClusterIP
-    port: 8093
+    port: 80
   image:
-    name: shlomobarzili/board
+    name: shlomobarzili/board-ui
     pullPolicy: IfNotPresent
-    tag: v2.0.0
-  containerPort: 8093
+    tag: v2.1.1
+  containerPort: 80
   autoscaling:
     enabled: true
     minReplicas: 2
@@ -67,7 +67,7 @@ board:
                 operator: In
                 values:
                   - node1
-                  - node2
+                  - master2
     # prefer different nodes, but allow extra replicas on node1 / node2
     podAntiAffinity:
     # keep board replicas on different nodes with
@@ -81,7 +81,7 @@ board:
                 - key: app
                   operator: In
                   values:
-                    - board
+                    - board-ui
             topologyKey: kubernetes.io/hostname 
   env:
     # # default is INFO
@@ -89,15 +89,6 @@ board:
     #   value: "INFO"
     - name: TZ
       value: "Asia/Jerusalem" 
-
-
-    - name: BOARD_USER
-      secretName: board-credentials
-      key: BOARD_USER
-
-    - name: BOARD_PASSWORD
-      secretName: board-credentials
-      key: BOARD_PASSWORD
 
     - name: MONGO_HOST
       secretName: board-credentials
@@ -111,58 +102,16 @@ board:
       secretName: board-credentials
       key: MONGO_INITDB_ROOT_PASSWORD
 
-    - name: MICROSOFT_ENTRA_IDENTIFIER
-      secretName: board-credentials
-      key: MICROSOFT_ENTRA_IDENTIFIER
-
-    - name: SAML_LOGIN_URL
-      secretName: board-credentials
-      key: SAML_LOGIN_URL
-
-    - name: SAML_CERTIFICATE
-      secretName: board-credentials
-      key: SAML_CERTIFICATE  
-
-      
-  # provider:
-  #   aws:
-  #     enabled: true
-  #     secretName: secretspass-credentials
-  #     credentials:
-  #       aws_access_key_id: AWS_ACCESS_KEY_ID
-  #       aws_secret_access_key: AWS_SECRET_ACCESS_KEY
-  #       bucket_name: BUCKET_NAME
-  #   azure:
-  #     enabled: false
-  #     secretName: cronjob-credentials-azure
-  #     credentials:
-  #       azure_tenant_id: AZURE_TENANT_ID
-  #       azure_client_id: AZURE_CLIENT_ID
-  #       azure_client_secret: AZURE_CLIENT_SECRET
-  #       azure_storage_account: AZURE_STORAGE_ACCOUNT
-  #       azure_storage_container: AZURE_STORAGE_CONTAINER
-  #   gcp:
-  #     enabled: false 
-  #     secretName: cronjob-credentials-gcp
-  #     credentials:
-  #       gcp_application_credentials: GCP_APPLICATION_CREDENTIALS
-  #       gcp_bucket_name: GCP_BUCKET_NAME    
+    - name: SESSION_SECRET
+      secretName:  apphub
+      key: SESSION_SECRET      
 
   cm:
     enabled: true
     data:
       USE_MONGODB: true
       MONGO_DB: board
-      ALLOWED_AZURE_USERS_ID: b12a4d5c-00cc-48be-bb51-fae361a61be8,9270575a-12a3-48a7-b649-e747e284829d
-      ALLOWED_ORGANIZATIONS_ID: a2724ae3-73eb-4b45-ba62-f432da279e2c
-      ALLOWED_EMAIL_DOMAINS: spider-shlomo.com
-      ENABLE_AZURE_GROUPS: false
-      ALLOWED_AZURE_GROUPS_ID: false
-      ENABLE_AZURE_USERS: true
-      ENABLE_SAML: true
-      SAML_IDENTIFIER: https://board.spider-shlomo.com/remote/saml/metadata
-      SAML_REPLY_URL: https://board.spider-shlomo.com/remote/saml/acs
-      FRONTEND_URL_SAML: https://board.spider-shlomo.com
+    #  SESSION_HTTPS_ONLY: true
 
   resources:    
     requests:

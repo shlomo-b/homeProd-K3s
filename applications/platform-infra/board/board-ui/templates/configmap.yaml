@@ -1,0 +1,11 @@
+{{- if and .Values.board_ui.cm .Values.board_ui.cm.enabled .Values.board_ui.cm.data }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-{{ .Values.board_ui.name }}
+  namespace: {{ .Values.namespace }}
+data:
+{{- range $k, $v := .Values.board_ui.cm.data }}
+  {{ $k }}: {{ $v | quote }}
+{{- end }}
+{{- end }}

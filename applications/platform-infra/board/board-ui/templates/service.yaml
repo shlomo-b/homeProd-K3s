@@ -1,0 +1,19 @@
+{{- if .Values.board_ui.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name:   {{ include "yourchart.fullname" (dict "name" .Values.board_ui.name) }}-svc
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.board_ui.name }}
+spec:
+  selector:
+    app:  {{ .Values.board_ui.name }}
+  ports:
+    - name: {{ .Values.board_ui.service.serviceName }}
+      port: {{ .Values.board_ui.service.port }}
+      targetPort: {{ .Values.board_ui.service.port }}
+      protocol: TCP
+  type: {{ .Values.board_ui.service.serviceType }}
+  
+{{- end }}

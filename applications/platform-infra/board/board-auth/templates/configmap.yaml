@@ -1,0 +1,11 @@
+{{- if and .Values.board_auth.cm .Values.board_auth.cm.enabled .Values.board_auth.cm.data }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-{{ .Values.board_auth.name }}
+  namespace: {{ .Values.namespace }}
+data:
+{{- range $k, $v := .Values.board_auth.cm.data }}
+  {{ $k }}: {{ $v | quote }}
+{{- end }}
+{{- end }}
